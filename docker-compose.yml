@@ -1,0 +1,27 @@
+services:
+  finifacil:
+    build: .
+    container_name: finifacil
+    restart: unless-stopped
+    environment:
+      # Defina no arquivo .env (copie de .env.example). Nunca publique a senha.
+      ADMIN_EMAIL: "${ADMIN_EMAIL:-}"
+      ADMIN_USER: "${ADMIN_USER:-}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-}"
+      COOKIE_SECURE: "${COOKIE_SECURE:-1}"
+      # Recuperação de senha por e-mail (opcional; ver .env.example)
+      APP_URL: "${APP_URL:-}"
+      SMTP_HOST: "${SMTP_HOST:-}"
+      SMTP_PORT: "${SMTP_PORT:-587}"
+      SMTP_USER: "${SMTP_USER:-}"
+      SMTP_PASSWORD: "${SMTP_PASSWORD:-}"
+      SMTP_FROM: "${SMTP_FROM:-}"
+      PORT: "8080"
+    volumes:
+      - finifacil-data:/data
+    # Só escuta no localhost: quem expõe para a internet é o Caddy/Nginx (HTTPS).
+    ports:
+      - "127.0.0.1:8080:8080"
+
+volumes:
+  finifacil-data:

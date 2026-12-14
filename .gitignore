@@ -1,0 +1,16 @@
+# Segredos e dados — nunca publique
+.env
+data/*.db
+data/*.db-journal
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.pyc
+
+# Sistema operacional / editores
+.DS_Store
+.idea/
+.vscode/

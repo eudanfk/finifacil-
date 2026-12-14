@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FiniFácil — Minhas Finanças</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2'%3E%3Cpath d='M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css"></head>
+<body>
+<div id="login" class="login hidden">
+  <div class="card login-card">
+    <div class="logo" id="loginLogo"></div>
+    <h1>FiniFácil</h1>
+
+    <form id="loginForm">
+      <p class="muted">Sistema privado de finanças. Entre para continuar.</p>
+      <p id="loginInfo" class="info hidden"></p>
+      <label>E-mail
+        <span class="field"><span class="ic" data-icon="mail"></span>
+        <input name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required></span></label>
+      <label>Senha
+        <span class="field"><span class="ic" data-icon="lock"></span>
+        <input name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required></span></label>
+      <p id="loginError" class="error"></p>
+      <button class="primary big">Entrar</button>
+      <p class="auth-link"><a href="/esqueci-minha-senha" id="forgotLink">Esqueci minha senha</a></p>
+    </form>
+
+    <form id="forgotForm" class="hidden">
+      <p class="muted">Informe o e-mail da sua conta e enviaremos um link para criar uma nova senha.</p>
+      <p id="forgotInfo" class="info hidden"></p>
+      <label>E-mail
+        <span class="field"><span class="ic" data-icon="mail"></span>
+        <input name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required></span></label>
+      <p id="forgotError" class="error"></p>
+      <button class="primary big">Enviar link de redefinição</button>
+      <p class="auth-link"><a href="/" id="backToLogin1">Voltar para o login</a></p>
+    </form>
+
+    <form id="resetForm" class="hidden">
+      <p class="muted">Crie uma nova senha para a sua conta.</p>
+      <p id="resetInfo" class="info hidden"></p>
+      <label>Nova senha
+        <span class="field"><span class="ic" data-icon="lock"></span>
+        <input name="password" type="password" autocomplete="new-password" placeholder="Pelo menos 8 caracteres" minlength="8" required></span></label>
+      <label>Confirmar nova senha
+        <span class="field"><span class="ic" data-icon="lock"></span>
+        <input name="confirm_password" type="password" autocomplete="new-password" placeholder="Repita a nova senha" minlength="8" required></span></label>
+      <p id="resetError" class="error"></p>
+      <button class="primary big" id="resetSubmit">Redefinir senha</button>
+      <p class="auth-link"><a href="/" id="backToLogin2">Voltar para o login</a></p>
+    </form>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <aside id="sidebar">
+    <div class="brand"><span class="logo" id="brandLogo"></span><strong>FiniFácil</strong></div>
+    <nav id="sideNav">
+      <button data-tab="inicio"><span class="ic" data-icon="home"></span>Visão geral</button>
+      <button data-tab="lancamentos"><span class="ic" data-icon="list"></span>Lançamentos</button>
+      <button data-tab="previsao"><span class="ic" data-icon="trending"></span>Previsão</button>
+      <button data-tab="importar"><span class="ic" data-icon="upload"></span>Importar</button>
+      <button data-tab="comparar"><span class="ic" data-icon="bar"></span>Comparar anos</button>
+      <button data-tab="orcamento"><span class="ic" data-icon="target"></span>Orçamento</button>
+      <button data-tab="metas"><span class="ic" data-icon="flag"></span>Metas</button>
+      <button data-tab="relatorios"><span class="ic" data-icon="download"></span>Relatórios</button>
+    </nav>
+    <div class="side-foot">
+      <button id="logout"><span class="ic" data-icon="logout"></span>Sair</button>
+    </div>
+  </aside>
+  <div id="content">
+    <header class="topbar">
+      <div><h1 id="pageTitle">Visão geral</h1><span id="todayLabel" class="muted"></span></div>
+      <div class="top-actions">
+        <button id="btnImport" class="ghost-btn"><span class="ic" data-icon="upload"></span>Importar</button>
+        <button id="fab" class="primary"><span class="ic light" data-icon="plus"></span>Novo lançamento</button>
+      </div>
+    </header>
+    <main id="main"></main>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden"><div class="sheet">
+  <div class="sheet-head"><h2 id="modalTitle">Novo lançamento</h2>
+  <button id="modalClose" class="ghost" aria-label="Fechar"></button></div>
+  <form id="txForm">
+    <input type="hidden" name="id">
+    <div class="seg"><label><input type="radio" name="type" value="expense" checked> Despesa</label>
+    <label><input type="radio" name="type" value="income"> Receita</label></div>
+    <div class="form-grid">
+      <label>Valor (R$)<input name="amount" inputmode="decimal" placeholder="0,00" required></label>
+      <label>Data<input name="date" type="date" required></label>
+      <label>Categoria<input name="category" list="cats" placeholder="Ex.: Alimentação" required>
+        <datalist id="cats"><option>Salário</option><option>Moradia</option><option>Alimentação</option>
+        <option>Transporte</option><option>Saúde</option><option>Lazer</option><option>Compras</option>
+        <option>Assinaturas</option><option>Educação</option><option>Outros</option></datalist></label>
+      <label>Descrição<input name="description" placeholder="Ex.: mercado"></label>
+      <label>Recorrência<select name="recurrence">
+        <option value="none">Não se repete</option><option value="weekly">Semanal</option>
+        <option value="monthly">Mensal</option><option value="yearly">Anual</option></select></label>
+      <label>Repetir até (opcional)<input name="recurrence_end" type="date"></label>
+    </div>
+    <button class="primary big">Salvar</button>
+    <button type="button" id="txDelete" class="danger big hidden">Excluir lançamento</button>
+  </form>
+</div></div>
+<script src="/app.js"></script>
+</body></html>
